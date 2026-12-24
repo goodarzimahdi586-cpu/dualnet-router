@@ -48,7 +48,7 @@ jobs:
           git clone --depth 1 --branch v1.11.4 https://github.com/SagerNet/sing-box.git /tmp/sing-box
           cd /tmp/sing-box
           go get golang.org/x/mobile/bind
-          gomobile bind -v -androidapi 24 -target=android/arm64,android/arm -tags "with_gvisor,with_quic,with_utls,with_wireguard,with_ech" -o "$GITHUB_WORKSPACE/app/libs/libbox.aar" ./experimental/libbox
+          gomobile bind -v -androidapi 24 -target=android/arm64,android/arm -javapkg=io.nekohasekai -tags "with_gvisor,with_quic,with_utls,with_wireguard,with_ech" -o "$GITHUB_WORKSPACE/app/libs/libbox.aar" ./experimental/libbox
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -56,7 +56,7 @@ jobs:
           gradle-version: 8.9
 
       - name: Build Debug APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4

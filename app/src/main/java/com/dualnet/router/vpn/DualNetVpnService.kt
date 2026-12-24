@@ -257,7 +257,7 @@ class DualNetVpnService : VpnService() {
     private fun openTun(options: TunOptions?): Int {
         val builder = Builder()
             .setSession("DualNet Router")
-            .setMtu(options?.mtu ?: 1400)
+            .setMtu(1400)
             .addAddress("172.19.0.1", 30)
             .addRoute("0.0.0.0", 0)
             .addDnsServer("172.19.0.2")
