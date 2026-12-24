@@ -1,0 +1,2 @@
+-keep class dualnetcore.** { *; }
+-keep class io.nekohasekai.libbox.** { *; }
