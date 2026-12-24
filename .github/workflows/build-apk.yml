@@ -40,13 +40,14 @@ jobs:
         run: |
           mkdir -p app/libs
           cd core
-          gomobile bind -v -androidapi 24 -target android/arm64,android/arm -o ../app/libs/dualnetwifi.aar .
+          go get golang.org/x/mobile/bind
+          gomobile bind -v -androidapi 24 -target=android/arm64,android/arm -o ../app/libs/dualnetwifi.aar .
 
       - name: Build libbox.aar from SagerNet/sing-box
         run: |
           git clone --depth 1 --branch v1.11.4 https://github.com/SagerNet/sing-box.git /tmp/sing-box
           cd /tmp/sing-box
-          go run ./cmd/internal/build_libbox -target android -platform android/arm64,android/arm
+          go run ./cmd/internal/build_libbox -target android
           find /tmp/sing-box -name "libbox.aar" -exec cp {} "$GITHUB_WORKSPACE/app/libs/libbox.aar" \;
 
       - name: Set up Gradle
